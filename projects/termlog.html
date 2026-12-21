@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NJ35MCWK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AK | TermLog</title>
+
+    <link rel="preload" href="/assets/logo.svg" as="image" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/Outfit/Outfit-VariableFont_wght.woff2" crossorigin="anonymous" as="font" type="font/woff2" />
+
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="33x33">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="/css/style.min.css?v=1791012612594" id="main-theme-sheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="/index.html" class="logo-link" aria-label="Aneeth Kumaar Home">
+          <div class="logo-item" data-src="/assets/logo.svg"></div>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation"
+        >
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/gallery.html" class="nav-item">Gallery</a></li>
+          <li><a href="/projects.html" class="nav-item">Projects</a></li>
+          <li><a href="/blog.html" class="nav-item">Blog</a></li>
+          <li>
+            <a
+              href="https://github.com/AKwasTaken"
+              class="nav-item"
+              target="_blank"
+              >Github</a
+            >
+          </li>
+          <li><a href="/contact.html" class="nav-item">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    
+    <div class="blog-content">
+        <div class="blog-header">
+            <h1 class="blog-heading">TermLog</h1>
+            <span class="blog-creation-time">July 6, 2026</span>
+            <section class="project-links">
+              <span class="source-code"><a href="http://github.com/AKwasTaken/TermLog" target="_blank" class="source-button">Source Code</a></span>  <span class="download-link"><a href="https://github.com/AKwasTaken/TermLog/releases/latest" target="_blank" class="download-button">Download</a></span>
+            </section>
+          </div>
+
+        <div class="blog-body">
+            <h2>The Main Motivation</h2>
+<p>Every developer has been there: you spend hours debugging a complex environment issue, running dozens of commands, piping outputs, and editing config files. Finally, it works. But thirty minutes later, you realize you forgot to log your terminal session, and the precise sequence of steps you took is now lost in a messy shell history full of typos and missing command outputs.</p>
+<p>To solve this, I built TermLog. It is a lightweight command-line utility written in Go for macOS and Linux. It runs your shell inside a virtualized terminal layer to intercept, sanitize, and save your terminal workflows into individual log files across multiple terminal windows or tabs simultaneously without changing your terminal&#39;s layout or behavior.</p>
+<hr>
+<h2>The Core Philosophy</h2>
+<p>Existing solutions for terminal logging generally fall into two camps: the heavy-handed Unix <code>script</code> utility (which captures every single raw character, backspace, and cursor move, making the raw output full of messy terminal noise), or shell history files (which only log the command itself, omitting what the command actually printed).</p>
+<p>TermLog is built around a simple approach: <strong>capture the context, discard the noise.</strong></p>
+<p>It captures exactly what ran and what was output by monitoring your shell at the system level. It splits your tabs into separate logs automatically without requiring you to manage environment variables manually or run background scraping loops.</p>
+<hr>
+<h2>Implemented Features</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Usage</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Log Below</strong></td>
+<td><code>termlog below [file]</code></td>
+<td>Starts recording terminal activity forward from this exact prompt.</td>
+</tr>
+<tr>
+<td><strong>Log Snapshot</strong></td>
+<td><code>termlog above [file]</code></td>
+<td>Captures a static export of the existing terminal scrollback history up to this point.</td>
+</tr>
+<tr>
+<td><strong>Live Tracking</strong></td>
+<td><code>termlog live [file]</code></td>
+<td>Saves current window scrollback history, then streams future activity live.</td>
+</tr>
+<tr>
+<td><strong>Pause Logging</strong></td>
+<td><code>termlog offline</code></td>
+<td>Temporarily pauses recording while keeping your sub-shell open.</td>
+</tr>
+<tr>
+<td><strong>Resume Logging</strong></td>
+<td><code>termlog online</code></td>
+<td>Resumes live recording appends cleanly.</td>
+</tr>
+<tr>
+<td><strong>Session Status</strong></td>
+<td><code>termlog status</code></td>
+<td>Displays active mode, state (online/offline), target log file, and runtime.</td>
+</tr>
+<tr>
+<td><strong>Timeline Divider</strong></td>
+<td><code>termlog mark [label]</code></td>
+<td>Echoes and logs a visual divider line (=======) to organize parts of your session.</td>
+</tr>
+<tr>
+<td><strong>Stop Engine</strong></td>
+<td><code>termlog quit</code></td>
+<td>Terminates the background PTY logging process and exits the sub-shell.</td>
+</tr>
+<tr>
+<td><strong>Help Menu</strong></td>
+<td><code>termlog help</code></td>
+<td>Displays a crisp, in-terminal documentation page.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Core Architecture &amp; Under the Hood</h2>
+<p>Instead of scraping window text with interval timers or background scripts, TermLog uses an event-driven, hybrid architecture that combines low-level PTY virtualization with native shell lifecycle hooks.</p>
+<p><img src="../dist/projects/TermLog/diagram.svg" alt="Diagram" class="project-image" /></p>
+<h3>1. Pseudo-Terminal (PTY) Virtualization</h3>
+<p>When you execute <code>termlog below</code> or <code>termlog live</code>, the tool look up your default interactive login shell (like <code>/bin/zsh</code>) and spawns it inside a virtualized Pseudo-Terminal container (<code>github.com/creack/pty</code>). This acts as a thin data pass-through layer directly between your shell process and your native terminal window app. Because it passes raw bytes bidirectionally, interactive applications (<code>vim</code>, <code>nano</code>, <code>top</code>), terminal resizing signals (<code>SIGWINCH</code>), and ANSI color formats continue to work normally.</p>
+<h3>2. In-Band OSC Marker Boundaries</h3>
+<p>To know exactly where a command begins and ends without guessing, TermLog injects standard <code>preexec</code> and <code>precmd</code> hooks into your shell configuration. Every time a command is executed, these hooks print invisible Operating System Command (OSC) marker sequences (<code>\x1b]133;C\x07</code> to start and <code>\x1b]133;D\x07</code> to end) straight into the terminal output stream.</p>
+<p>Because both the commands and their outputs travel down the exact same ordered PTY pipeline, TermLog reads these markers to split your logs with zero risk of missing data bytes or running into timing race conditions.</p>
+<h3>3. Localized UNIX Domain Socket IPC</h3>
+<p>To manage active sessions, TermLog hosts a local JSON IPC service over a local UNIX domain socket stored at <code>~/.termlog/sockets/</code>. When you run commands like <code>termlog status</code>, <code>termlog offline</code>, or <code>termlog mark</code> from an active terminal tab, the client sends a fast JSON request over the socket to talk directly with the background PTY tracking daemon managing that specific shell instance.</p>
+<h3>4. Deterministic Tab Isolation</h3>
+<p>To handle multi-tab environments, TermLog reads your active terminal device path using the system <code>tty</code> binary. It processes this path into a short, filesystem-safe SHA-1 hash key (e.g., matching <code>/dev/ttys003</code> to a distinct session ID). This key maps the correct socket, configuration file, and log file destinations to that individual tab, meaning you can run dozens of concurrent logs across different tabs without data crossing over.</p>
+<hr>
+<h2>Security &amp; Safe-Tracking Guardrails</h2>
+<ul>
+<li><strong>Zero Password Exposure:</strong> TermLog logs data by capturing the generated command output streams passing through the PTY layer. Secure prompt inputs—such as typing your password for <code>sudo</code> or an SSH authentication field—explicitly suppress character echoes in the terminal. Because those characters are never printed to the output pipeline, sensitive password strings never reach your log files.</li>
+<li><strong>Interactive App Layout Masking:</strong> Fullscreen alternate-screen applications like <code>vim</code>, <code>nano</code>, or <code>top</code> manipulate text blocks on a separate terminal layer. TermLog&#39;s stream processor recognizes when these states are open and drops text logging changes for them, automatically picking back up the moment you close the application and return to the main shell timeline.</li>
+</ul>
+<hr>
+<h2>Pros &amp; Cons</h2>
+<h3>Pros</h3>
+<ul>
+<li><strong>Zero System Dependencies:</strong> Written entirely in Go. It compiles down into a single, self-contained binary file with no external libraries or package runtimes required.</li>
+<li><strong>Clean Text Logs:</strong> An internal sanitization module strips out raw ANSI escape colors, navigation artifacts (like arrow key strings), and excessive trailing spacing lines.</li>
+<li><strong>Low System Overhead:</strong> Because boundary marking is driven strictly by shell events and markers inside the PTY stream, there are no constant background polling loops consuming your CPU cycles.</li>
+<li><strong>Automatic Ghost Socket Cleanup:</strong> If a terminal tab crashes or an execution path closes uncleanly, the tool detects the dead file asset on your next run, clears it out defensively, and gracefully returns a standard user warning.</li>
+</ul>
+<h3>Cons</h3>
+<ul>
+<li><strong>Initial Setup Step:</strong> Requires a one-time profile installation (<code>termlog install</code>) to place the necessary hook scripts inside your shell initialization profiles.</li>
+<li><strong>macOS Dependency for Snapshots:</strong> While live PTY recording works across both macOS and Linux environments, capturing historical scrollback text via <code>above</code> or <code>live</code> relies on macOS-specific AppleScript/JXA frameworks.</li>
+</ul>
+<hr>
+<h2>Troubleshooting &amp; Constraints</h2>
+<h3>1. macOS Automation Requirements</h3>
+<p>Because the snapshot capture commands (<code>above</code> and <code>live</code>) query historical text blocks via AppleScript/JXA, macOS requires an explicit system authorization step. The first time you execute a snapshot command, macOS will prompt you with a dialog box requesting <strong>Automation Permissions</strong>. You must click <strong>OK</strong> to allow history gathering.</p>
+<h3>2. AppleScript View-Port Limits inside iTerm2</h3>
+<p>Due to native configuration boundaries inside iTerm2&#39;s automation layout, calling the <code>.text()</code> property will only return text strings fitting inside your current <em>visible window canvas layout box</em> at that exact millisecond. Deep-buffer historical scrollback recovery requires iTerm2&#39;s custom Python API, which will be evaluated in a later update.</p>
+<hr>
+<h2>Installation &amp; Setup</h2>
+<h3>Step 1: Install the Binary</h3>
+<h4>Option A: Homebrew Tap (Recommended)</h4>
+<pre><code class="language-bash">brew tap akwastaken/tap
+brew install termlog
+</code></pre>
+<h4>Option B: Compile From Source</h4>
+<pre><code class="language-bash"># Clone the repository workspace
+git clone https://github.com/akwastaken/termlog.git
+cd termlog
+
+# Install Go (if you haven&#39;t already)
+brew install go
+
+# Compile the production binary
+go build -ldflags=&quot;-s -w&quot; -o termlog main.go
+
+# Install the binary into your path
+chmod +x termlog
+sudo mv termlog /usr/local/bin/
+</code></pre>
+<hr>
+<h3>Step 2: Install Zsh Integration Hooks</h3>
+<p>To allow TermLog to pass tracking markers through the PTY stream, add the Zsh hooks to your configuration profile:</p>
+<pre><code class="language-bash"># Append the integration block to your config profile automatically
+termlog install
+
+# Source your profile to activate the hooks in your current tab
+source ~/.zshrc
+</code></pre>
+<p>If you ever compile manual binaries outside of Homebrew, macOS Gatekeeper might flag it as unsigned. You can strip the isolation attributes manually by running:</p>
+<pre><code class="language-bash">sudo xattr -dr com.apple.quarantine /usr/local/bin/termlog
+</code></pre>
+<hr>
+<h2>Uninstallation</h2>
+<h3>Step 1: Quit the program</h3>
+<pre><code class="language-bash">termlog quit
+
+# Force-quit any lingering background instances silently
+killall termlog 2&gt;/dev/null || true
+</code></pre>
+<h3>Step 2: Remove the binary</h3>
+<p>If you used Homebrew:</p>
+<pre><code class="language-bash">brew uninstall termlog
+brew untap akwastaken/tap
+</code></pre>
+<p>If you compiled from source:</p>
+<pre><code class="language-bash">sudo rm -f /usr/local/bin/termlog
+</code></pre>
+<h3>Step 3: Remove files and metadata</h3>
+<pre><code class="language-bash">rm -rf ~/.termlog
+</code></pre>
+<h3>Step 4: Clean up your configuration profile</h3>
+<p>Open your <code>~/.zshrc</code> profile file and remove the following integration lines at the bottom:</p>
+<pre><code class="language-bash"># &gt;&gt;&gt; termlog integration &gt;&gt;&gt;
+[ -f &quot;~/.termlog/termlog.zsh&quot; ] &amp;&amp; source &quot;~/.termlog/termlog.zsh&quot;
+# &lt;&lt;&lt; termlog integration &lt;&lt;&lt;
+</code></pre>
+<h3>Step 5: Refresh your terminal windows</h3>
+<pre><code class="language-bash">source ~/.zshrc
+</code></pre>
+
+          <hr>
+        </div>
+    </div>
+
+
+    <div class="back-link">
+      <a href="/projects.html" class="back-link-anchor">
+        <span class="back-link-icon"></span>
+        <span class="back-link-text">Back to Projects</span>
+      </a>
+    </div>
+
+    
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <h1 class="footer-h1">Aneeth Kumaar</h1>
+        <p class="footer-p">
+          Made with HTML, CSS and JS, and a lot of frenzy googling. Feel free to
+          check out the source code of this project on my github profile. If you
+          wish to reference or reuse it, I'll be honoured, but please do
+          affiliate me.
+        </p>
+
+        <div class="footer-socials">
+          <a
+            href="https://github.com/AKwasTaken"
+            class="social-link"
+            target="_blank"
+            aria-label="GitHub"
+          >
+            <img
+              src="/assets/icons/socials/github.svg"
+              class="social-icon"
+              alt="GitHub"
+            />
+          </a>
+
+          <a
+            href="https://instagram.com/akcontinuum"
+            class="social-link"
+            target="_blank"
+            aria-label="Instagram"
+          >
+            <img
+              src="/assets/icons/socials/instagram.svg"
+              class="social-icon"
+              alt="Instagram"
+            />
+          </a>
+
+          <a
+            href="https://linkedin.com/in/aneeth-kumaar"
+            class="social-link"
+            target="_blank"
+            aria-label="LinkedIn"
+          >
+            <img
+              src="/assets/icons/socials/linkedin.svg"
+              class="social-icon"
+              alt="LinkedIn"
+            />
+          </a>
+
+          <a
+            href="https://www.youtube.com/@aneethkumaar"
+            class="social-link"
+            target="_blank"
+            aria-label="YouTube"
+          >
+            <img
+              src="/assets/icons/socials/youtube.svg"
+              class="social-icon"
+              alt="YouTube"
+            />
+          </a>
+
+          <a
+            href="https://www.fiverr.com/aneethkumaar"
+            class="social-link"
+            target="_blank"
+            aria-label="Fiverr"
+          >
+            <img
+              src="/assets/icons/socials/fiverr.svg"
+              class="social-icon"
+              alt="Fiverr"
+            />
+          </a>
+
+          <a
+            href="https://www.behance.net/aneethkumaar"
+            class="social-link"
+            target="_blank"
+            aria-label="Behance"
+          >
+            <img
+              src="/assets/icons/socials/behance.svg"
+              class="social-icon"
+              alt="Behance"
+            />
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/js/nav_menu.js"></script>
+    <script src="/js/load_icons.js"></script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMath()"></script>
+    
+    <script>
+      function renderMath() {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    </script>
+  </body>
+</html>
