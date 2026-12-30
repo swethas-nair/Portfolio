@@ -1,0 +1,199 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background-color: var(--background-color);
+}
+
+.hero-section::before {
+  content: none;
+}
+
+.hero-background {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  opacity: 0.65;
+  transform: scale(-1, -1);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 28vh;
+}
+
+.portfolio-header {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.portfolio-header .nav-container {
+  gap: 1rem;
+}
+
+.portfolio-section-list {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.portfolio-section-list a {
+  display: inline-block;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  background-color: var(--background-color);
+  color: var(--accent-text);
+  font-size: 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.3s ease;
+}
+
+.portfolio-section-list a:hover,
+.portfolio-section-list a:focus-visible,
+.portfolio-section-list a.is-current {
+  color: var(--special-accent);
+  border-color: var(--special-accent);
+}
+
+.portfolio-section-list a.is-current {
+  font-weight: 700;
+  transform: translateY(-4px);
+}
+
+.portfolio-placeholder {
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: 6rem 15vw;
+}
+
+#skills {
+  min-height: 38vh;
+  padding-block: 4rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--background-color);
+}
+
+#skills .skills-background {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0.65;
+  transform: scale(-1, -1);
+  pointer-events: none;
+}
+
+#skills h2,
+#skills p {
+  position: relative;
+  z-index: 1;
+}
+
+.portfolio-placeholder h2 {
+  font-family: "Tanker-Regular", sans-serif;
+  font-size: clamp(3rem, 10vw, 8rem);
+  text-transform: uppercase;
+}
+
+#skills.skills-reveal-enabled h2,
+#skills.skills-reveal-enabled p {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.2s ease;
+  filter: blur(4px);
+}
+
+#skills.skills-reveal-enabled h2 {
+  transform: translateX(-80px) skewX(8deg);
+}
+
+#skills.skills-reveal-enabled p {
+  transform: translateY(50px);
+  transition-delay: 0.1s;
+}
+
+#skills.in-view h2,
+#skills.in-view p {
+  opacity: 1;
+  transform: translateX(0) translateY(0) skewX(0deg);
+  filter: blur(0);
+}
+
+@media (max-width: 768px) {
+  .portfolio-header {
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  .portfolio-header .nav-container {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    padding: 12px;
+  }
+
+  .portfolio-section-list {
+    gap: 0.25rem;
+  }
+
+  .portfolio-section-list a {
+    padding: 0.45rem 0.35rem;
+    font-size: clamp(0.7rem, 2.8vw, 1rem);
+  }
+
+  .hero-content {
+    padding-top: 30vh;
+  }
+
+  #skills .skills-background {
+    object-position: center center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .portfolio-section-list a {
+    transition: none;
+  }
+
+  #skills.skills-reveal-enabled h2,
+  #skills.skills-reveal-enabled p {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}

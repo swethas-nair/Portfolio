@@ -32,6 +32,12 @@ document.addEventListener("DOMContentLoaded", () => {
     ".aboutme-heading-text, .aboutme-para-text"
   ).forEach((el) => standardObserver.observe(el));
 
+  const skillsSection = document.querySelector("#skills");
+  if (skillsSection) {
+    skillsSection.classList.add("skills-reveal-enabled");
+    standardObserver.observe(skillsSection);
+  }
+
   // Track custom illustration wrappers
   document.querySelectorAll(
     ".ascii-leaves-parent-container2, .ascii-bamboo-parent-container"

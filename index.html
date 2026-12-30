@@ -1,21 +1,21 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NJ35MCWK"></script>
+    <!-- <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NJ35MCWK"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-    </script>    
+    </script>     -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Index page of the portfolio." />
-    <meta
+    <!-- <meta
       name="google-site-verification"
       content="xjJYQXsFHLkgdADikPX5UC5b_DNtvznOm1wVt3e9J3A"
-    />
+    /> -->
 
-    <title>AK | Portfolio</title>
+    <title>Swetha S | Portfolio</title>
 
     <!-- <link
       rel="preload"
@@ -57,15 +57,15 @@
       href="/css/style.min.css?v=1791012612594"
       id="main-theme-sheet"
     />
+    <link rel="stylesheet" href="/css/portfolio-sections.css" />
 
     <!-- SCRIPTS FOR INTERACTIVE COMPONENTS -->
 
     <script src="js/preloader.js" defer></script>
-    <script src="js/nav_menu.js" defer></script>
+    <script src="js/portfolio-sections.js" defer></script>
     <script src="js/ticker_logic.js" defer></script>
     <script src="js/load_icons.js" defer></script>
-    <script src="js/daily_quote.js" defer></script>
-    <script src="js/parallax_tilt.js" defer></script>
+    <!-- <script src="js/daily_quote.js" defer></script> -->
     <script src="js/animations.js" defer></script>
   </head>
   <body>
@@ -82,8 +82,14 @@
       <!-- HERO SECTION WITH TOPOGRAPHICAL BACKGROUND -->
       <header class="hero-section">
         <!-- HERO CONTAINER FOR TEXT IDENTITIES -->
+        <img
+          class="hero-background"
+          src="assets/topographical_map_art_bg.svg"
+          alt=""
+          aria-hidden="true"
+        />
 
-        <nav class="navbar">
+        <nav class="navbar portfolio-header" aria-label="Portfolio sections">
           <div class="nav-container">
             <a
               href="index.html"
@@ -94,31 +100,12 @@
               <div class="logo-item" data-src="assets/logo.svg"></div>
             </a>
 
-            <!-- Hamburger Toggle (Hidden on desktop) -->
-            <button
-              class="menu-toggle"
-              id="menu-toggle"
-              aria-label="Toggle navigation"
-            >
-              <span class="bar"></span>
-              <span class="bar"></span>
-              <span class="bar"></span>
-            </button>
-
-            <!-- Navigation Links -->
-            <ul class="nav-links" id="nav-links">
-              <li><a href="gallery.html" class="nav-item">Education</a></li>
-              <li><a href="projects.html" class="nav-item">Projects</a></li>
-              <li><a href="blog.html" class="nav-item">Experience</a></li>
-              <li>
-                <a
-                  href="https://github.com/AKwasTaken"
-                  class="nav-item"
-                  target="_blank"
-                  >Github</a
-                >
-              </li>
-              <li><a href="contact.html" class="nav-item">Contact</a></li>
+            <ul class="portfolio-section-list" aria-label="Current portfolio section">
+              <li><a href="#skills" data-section-label="skills">Skills</a></li>
+              <li><a href="#projects" data-section-label="projects">Projects</a></li>
+              <li><a href="#education" data-section-label="education">Education</a></li>
+              <li><a href="#experience" data-section-label="experience">Experience</a></li>
+              <li><a href="#contact" data-section-label="contact">Contact</a></li>
             </ul>
           </div>
         </nav>
@@ -290,10 +277,24 @@
             </div>
           </div>
         </div> -->
+            </div>
+          </div>
+        </div>
       </header>
     </main>
 
-    <section class="project-index">
+    <section class="portfolio-placeholder" id="skills" aria-labelledby="skills-heading">
+      <img
+        class="skills-background"
+        src="assets/topographical_map_art_bg.svg"
+        alt=""
+        aria-hidden="true"
+      />
+      <h2 id="skills-heading">Skills</h2>
+      <p>Details coming soon.</p>
+    </section>
+
+    <section class="project-index" id="projects">
       <div class="ascii-leaf-parent-container">
         <div id="ascii-leaf-container" data-src="assets/ascii-leaf.svg"></div>
       </div>
@@ -352,235 +353,43 @@
             </a>
           </div>
         </div>
-      </div>
+      </div>  
     </section>
 
-    <section class="blog-index">
-      <div class="ascii-leaves-parent-container">
-        <div
-          id="ascii-leaves-container"
-          data-src="assets/ascii-leaves.svg"
-        ></div>
-      </div>
-      <div class="blog-container">
-        <div class="blog-contents">
-          <h1 class="blog-heading-text">BLOGS</h1>
-
-          <div class="blog-index-list" id="blog-index-list">
-            <a href="blogs/deathofcinemas.html" class="blog-single-link">
-              <section class="blog-index-card">
-                <div class="blog-index-header">
-                  <span class="blog-index-year">Jun, 2026</span>
-                  <span class="blog-index-title">The Cold Death of Movies</span>
-                </div>
-              </section>
-            </a>
-<a href="blogs/mazegen.html" class="blog-single-link">
-              <section class="blog-index-card">
-                <div class="blog-index-header">
-                  <span class="blog-index-year">Jun, 2026</span>
-                  <span class="blog-index-title">Generating Vector Mazes</span>
-                </div>
-              </section>
-            </a>
-<a href="blogs/markdown-frenzy.html" class="blog-single-link">
-              <section class="blog-index-card">
-                <div class="blog-index-header">
-                  <span class="blog-index-year">May, 2026</span>
-                  <span class="blog-index-title">Markdown Frenzy</span>
-                </div>
-              </section>
-            </a>
-<a href="blogs/homelab.html" class="blog-single-link">
-              <section class="blog-index-card">
-                <div class="blog-index-header">
-                  <span class="blog-index-year">Apr, 2026</span>
-                  <span class="blog-index-title">My Homelabbing Journey</span>
-                </div>
-              </section>
-            </a>
-<a href="blogs/ascii.html" class="blog-single-link">
-              <section class="blog-index-card">
-                <div class="blog-index-header">
-                  <span class="blog-index-year">Oct, 2025</span>
-                  <span class="blog-index-title">ASCII Art from Scratch</span>
-                </div>
-              </section>
-            </a>
-          </div>
-
-          <div class="blog-btn-wrapper">
-            <a href="blog.html" class="blog-page-link"> View All Thoughts </a>
-          </div>
-        </div>
-      </div>
+    <section class="portfolio-placeholder" id="education" aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+      <p>Details coming soon.</p>
     </section>
 
-    <!-- <div class="checkerboard-divider"></div> -->
+    <section class="portfolio-placeholder" id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      <p>Details coming soon.</p>
+    </section>
 
-    <div class="bento-grid-container">
-      <div class="bento-grid">
-        <div class="parallax-card bento-item item-0">
-          <img
-            src="assets/bento-grid/0.webp"
-            alt="0"
-            width="1500"
-            height="4000"
-            loading="lazy"
-          />
-        </div>
-        <div class="parallax-card bento-item item-1">
-          <img
-            src="assets/bento-grid/1.webp"
-            alt="1"
-            width="3000"
-            height="1500"
-            loading="lazy"
-          />
-        </div>
-        <div class="parallax-card bento-item item-2">
-          <img
-            src="assets/bento-grid/2.webp"
-            alt="2"
-            width="1500"
-            height="3000"
-            loading="lazy"
-          />
-        </div>
-        <div class="parallax-card bento-item item-3">
-          <img
-            src="assets/bento-grid/3.webp"
-            alt="3"
-            width="3000"
-            height="1500"
-            loading="lazy"
-          />
-        </div>
-        <div class="parallax-card bento-item item-4">
-          <img
-            src="assets/bento-grid/4.webp"
-            alt="4"
-            width="3000"
-            height="1500"
-            loading="lazy"
-          />
-        </div>
-        <div class="parallax-card bento-item item-5">
-          <img
-            src="assets/bento-grid/5.webp"
-            alt="5"
-            width="3000"
-            height="2000"
-            loading="lazy"
-          />
-        </div>
-        <div class="parallax-card bento-item item-6">
-          <img
-            src="assets/bento-grid/6.webp"
-            alt="6"
-            width="1586"
-            height="1058"
-            loading="lazy"
-          />
-        </div>
-      </div>
-    </div>
-
-    <section class="daily-quote-section">
+    <!-- <section class="daily-quote-section">
       <div class="quote-container">
         <!-- <span class="quote-label">DAILY MOTIF</span> -->
         <p id="daily-quote-text" class="quote-text">Loading inspiration...</p>
       </div>
+    </section> -->
+
+    <section class="portfolio-placeholder" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <p>Details coming soon.</p>
     </section>
 
     <footer class="site-footer">
       <div class="footer-content">
-        <h1 class="footer-h1">Aneeth Kumaar</h1>
-        <p class="footer-p">
-          Made with HTML, CSS and JS, and a lot of frenzy googling. Feel free to
-          check out the source code of this project on my github profile. If you
-          wish to reference or reuse it, I'll be honoured, but please do
-          affiliate me.
-        </p>
+        <h1 class="footer-h1">SWETHA S</h1>
+        <p class="footer-p">My little portfolio</p>
 
         <div class="footer-socials">
-          <a
-            href="https://github.com/AKwasTaken"
-            class="social-link"
-            target="_blank"
-            aria-label="GitHub"
-          >
-            <img
-              src="assets/icons/socials/github.svg"
-              class="social-icon"
-              alt="GitHub"
-            />
-          </a>
-
-          <a
-            href="https://instagram.com/akcontinuum"
-            class="social-link"
-            target="_blank"
-            aria-label="Instagram"
-          >
-            <img
-              src="assets/icons/socials/instagram.svg"
-              class="social-icon"
-              alt="Instagram"
-            />
-          </a>
-
-          <a
-            href="https://linkedin.com/in/aneeth-kumaar"
-            class="social-link"
-            target="_blank"
-            aria-label="LinkedIn"
-          >
-            <img
-              src="assets/icons/socials/linkedin.svg"
-              class="social-icon"
-              alt="LinkedIn"
-            />
-          </a>
-
-          <a
-            href="https://www.youtube.com/@aneethkumaar"
-            class="social-link"
-            target="_blank"
-            aria-label="YouTube"
-          >
-            <img
-              src="assets/icons/socials/youtube.svg"
-              class="social-icon"
-              alt="YouTube"
-            />
-          </a>
-
-          <a
-            href="https://www.fiverr.com/aneethkumaar"
-            class="social-link"
-            target="_blank"
-            aria-label="Fiverr"
-          >
-            <img
-              src="assets/icons/socials/fiverr.svg"
-              class="social-icon"
-              alt="Fiverr"
-            />
-          </a>
-
-          <a
-            href="https://www.behance.net/aneethkumaar"
-            class="social-link"
-            target="_blank"
-            aria-label="Behance"
-          >
-            <img
-              src="assets/icons/socials/behance.svg"
-              class="social-icon"
-              alt="Behance"
-            />
-          </a>
+          <img src="assets/icons/socials/github.svg" class="social-icon" alt="GitHub" />
+          <img src="assets/icons/socials/instagram.svg" class="social-icon" alt="Instagram" />
+          <img src="assets/icons/socials/linkedin.svg" class="social-icon" alt="LinkedIn" />
+          <img src="assets/icons/socials/youtube.svg" class="social-icon" alt="YouTube" />
+          <img src="assets/icons/socials/fiverr.svg" class="social-icon" alt="Fiverr" />
+          <img src="assets/icons/socials/behance.svg" class="social-icon" alt="Behance" />
         </div>
       </div>
     </footer>
